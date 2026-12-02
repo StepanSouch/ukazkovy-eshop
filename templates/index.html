@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Katalog Produktů</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <nav class="bg-white shadow p-4 flex justify-between items-center max-w-6xl mx-auto my-4 rounded-lg">
+        <h1 class="text-xl font-bold text-blue-600">TechStore Katalog</h1>
+        <a href="/admin" class="text-sm font-semibold text-gray-600 hover:text-blue-600">Admin Panel &rarr;</a>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-4">
+        <h2 class="text-2xl font-bold mb-6">Nabídka produktů</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            {% for product in products %}
+            <div class="bg-white rounded-xl shadow overflow-hidden flex flex-col justify-between">
+                <img src="{{ product.image_url }}" alt="{{ product.title }}" class="h-48 w-full object-cover">
+                <div class="p-4 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs bg-blue-100 text-blue-800 font-bold px-2 py-1 rounded uppercase tracking-wider">{{ product.category }}</span>
+                        <h3 class="text-lg font-bold mt-2">{{ product.title }}</h3>
+                        <p class="text-gray-600 text-sm mt-1 mb-4">{{ product.description }}</p>
+                    </div>
+                    <div class="flex justify-between items-center border-t pt-3">
+                        <span class="text-xl font-extrabold text-blue-600">{{ "%.2f"|format(product.price) }} Kč</span>
+                        <button class="bg-blue-600 text-white px-3 py-1.5 rounded text-sm hover:bg-blue-700">Koupit</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 p-6">
+    <div class="max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold">Správa Produktů (CRUD)</h1>
+            <a href="/" class="text-blue-600 hover:underline">&larr; Zpět na katalog</a>
+        </div>
+
+        <!-- Formulář pro přidání -->
+        <div class="bg-white p-6 rounded-xl shadow mb-8">
+            <h2 class="text-lg font-bold mb-4">Přidat nový produkt</h2>
+            <form method="POST" class="grid gap-4 md:grid-cols-2">
+                <input type="text" name="title" placeholder="Název produktu" required class="border p-2 rounded">
+                <input type="number" step="0.01" name="price" placeholder="Cena (Kč)" required class="border p-2 rounded">
+                <input type="text" name="category" placeholder="Kategorie" required class="border p-2 rounded">
+                <input type="url" name="image_url" placeholder="URL obrázku (https://...)" required class="border p-2 rounded">
+                <textarea name="description" placeholder="Popis produktu" required class="border p-2 rounded md:col-span-2"></textarea>
+                <button type="submit" class="bg-green-600 text-white font-bold py-2 rounded md:col-span-2 hover:bg-green-700">Přidat produkt</button>
+            </form>
+        </div>
+
+        <!-- Seznam produktů s možností smazání -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-lg font-bold mb-4">Stávající produkty</h2>
+            <div class="space-y-4">
+                {% for product in products %}
+                <div class="flex justify-between items-center border-b pb-3">
+                    <div>
+                        <strong class="text-gray-900">{{ product.title }}</strong> 
+                        <span class="text-gray-500 text-sm">({{ product.price }} Kč)</span>
+                    </div>
+                    <form action="{{ url_for('delete', id=product.id) }}" method="POST">
+                        <button type="submit" class="text-red-600 hover:text-red-800 text-sm font-bold">Smazat</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
